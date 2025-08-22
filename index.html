@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies App</title>
+  <!-- icons -->
+  <link rel="stylesheet" href="css/all.min.css" />
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,700;0,900;1,100;1,200;1,300;1,400;1,600;1,700;1,800;1,900&family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,500;1,6..12,600;1,6..12,700;1,6..12,800;1,6..12,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Outfit:wght@300;700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300;400;500;600;700&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,100;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,300;1,500;1,700&family=Tajawal:wght@200;300;400;500;800;900&family=Varela+Round&display=swap"
+    rel="stylesheet" />
+  <!-- stylesheet link -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Bootstrap link -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Navbar Default */
+    .navbar {
+      background: transparent;
+      transition: all 0.4s ease;
+      padding: 15px 0;
+    }
+
+
+    .navbar-toggler {
+      border: none !important;
+    }
+
+
+
+
+    /* After Scroll */
+    .navbar.scrolled {
+      background: #fff !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 10px 0;
+    }
+
+    /* Links */
+    .navbar .nav-link {
+      color: #fff;
+      font-weight: 500;
+      padding: 8px 15px;
+      transition: all 0.3s ease;
+    }
+
+    /* Hover + Active link */
+    .navbar .nav-link.active {
+      color: #dc3545;
+      border-bottom: 3px solid #dc3545;
+      pointer-events: none;
+    }
+
+    .navbar .nav-link:hover {
+      color: #dc3545;
+    }
+
+    .navbar .nav-link::after {
+      content: '';
+      position: absolute;
+      background-color: #dc3545;
+      width: 0;
+      height: 3px;
+      left: 0;
+      bottom: 0px;
+      transition: 0.4s all linear;
+    }
+
+    .navbar .nav-link:hover::after,
+    .navbar .home-active::after {
+      width: 100%;
+    }
+
+    /* Links بعد Scroll */
+    .navbar.scrolled .nav-link {
+      color: #000 !important;
+    }
+
+    .navbar.scrolled .navbar-brand {
+      color: #000 !important;
+    }
+
+    /* Hero Background */
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /*movies*/
+    .movie-card .img {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .movie-card .img:hover {
+      transform: scale(1.06);
+      /* box-shadow: 0 0 20px rgba(255, 255, 255, 0.15); */
+    }
+
+    .movie-card {
+      background-color: #000 !important;
+    }
+
+    .movie-poster {
+      width: 100%;
+      height: 320px;
+      /* نفس الارتفاع لكل البوسترات */
+      object-fit: cover;
+      /* يخلي الصورة تملأ المساحة من غير ما تتشوه */
+      transition: transform 0.3s ease;
+    }
+
+    .movies .line {
+      height: 4px !important;
+      width: 700px;
+
+    }
+
+    .footer {
+      transition: all 0.5s;
+    }
+
+    .footer i:hover {
+      color: #dc3545;
+      transform: scale(1.06);
+    }
+  </style>
+
+</head>
+
+<body style="background-color: #000 !important;">
+
+  <!-- Navbar -->
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand text-white fs-5 fw-bold " href="#home">
+        <i class="fa-solid fa-film text-danger"></i> Movies
+      </a>
+
+      <!-- Toggle Button -->
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+        aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Sign In -->
+      <div class="d-flex ms-lg-3 " id="smallscreen">
+        <button class="btn btn-danger text-white">Sign In</button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+        <ul class="navbar-nav me-auto ms-auto">
+          <li class="nav-item"><a class="nav-link active text-danger" aria-current="page" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#movies">Movies</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#coming soon">Coming Soon</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#news">Newsletter</a></li>
+        </ul>
+
+      </div>
+      <!-- Sign In -->
+      <div class="d-flex ms-lg-3 " id="largescreen">
+        <button class="btn btn-danger text-white">Sign In</button>
+      </div>
+    </div>
+  </nav>
+  <!-- end navbar -->
+
+  <!-- end navbar -->
+
+  <!-- Hero Section -->
+  <section id="home" class="vh-100 d-flex align-items-center justify-content-center text-white position-relative"
+    style="background: url('img/home3.jpg') no-repeat center center/cover;">
+    <div class="container">
+      <div class="row">
+        <div class="home-text col-lg-8 col-md-10">
+          <!-- Small Text -->
+          <h5 class="fw-bold text-uppercase text-dark mb-3">Marvel Studios</h5>
+          <!-- Movie Title -->
+          <h1 class="display-2 fw-bold mb-3">
+            Spider-Man <br>
+            Far From Home
+          </h1>
+          <!-- Button -->
+          <button class="btn btn-danger btn-lg px-4 mt-3">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movies -->
+
+  <!-- Movies Section -->
+  <section id="movies" class="py-5 px-5 text-capitalize text-white" style="background-color: #000;">
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-10">
+          <h4 class="text-white text-uppercase mb-2" style="border-bottom: 2px solid #dc3545; padding-bottom: 3px;">
+            Opening This Week</h4>
+        </div>
+      </div>
+      <!-- First Row -->
+      <div class="row justify-content-center g-4 mt-4">
+        <!-- Movie 1 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m1.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">Venom</h6>
+              <p class="card-text small text-white">120 min | Action</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m2.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 2">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">dunkerk</h6>
+              <p class="card-text small text-white">105 min | Adventure</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 3 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m3.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 3">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">batman & superman</h6>
+              <p class="card-text small text-white">100 min | thriller</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 4 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m4.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 4">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">john wick</h6>
+              <p class="card-text small text-white">120 min | Adventure</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 5 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m5.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 5">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">Aquaman</h6>
+              <p class="card-text small text-white">130 min | action
+              <p></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Second Row -->
+      <div class="row justify-content-center g-4 mt-2">
+        <!-- Movie 6-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m6.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 6">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">black panther</h6>
+              <p class="card-text small text-white">90 min | thriller
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 7-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m7.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 7">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">thar</h6>
+              <p class="card-text small text-white">130 min | Action
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 8-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m8.png" class="img card-img-top img-fluid movie-poster" alt="Movie 8">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">bumblebee</h6>
+              <p class="card-text small text-white">100 min | thriller
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 9-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m9.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 9">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">mortal engines</h6>
+              <p class="card-text small text-white">100 min | Action
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 10-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/m10.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 10">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">underworld blood wars</h6>
+              <p class="card-text small text-white">100 min | Action
+              <p></p>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+  </section>
+
+  <!-- Movies -->
+
+  <!-- Coming Soon -->
+  <section id="coming soon" class="py-5 px-5 text-capitalize text-white" style="background-color: #000;">
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-10">
+          <h4 class="text-white text-uppercase mb-2" style="border-bottom: 2px solid #dc3545; padding-bottom: 3px;">
+            coming soon</h4>
+        </div>
+      </div>
+      <!-- First Row -->
+      <div class="row justify-content-center g-4 mt-4">
+        <!-- Movie 1 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming1.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">joney english</h6>
+              <p class="card-text small text-white">80 min | Comedy</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming2.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 2">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">WarCrafet</h6>
+              <p class="card-text small text-white">120 min | action</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 3 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming3.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">Rampage</h6>
+              <p class="card-text small text-white">108 min | Adventure</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 4 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming4.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">airan Lady</h6>
+              <p class="card-text small text-white">120 min | Comedy</p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 5 -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming5.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">justice League</h6>
+              <p class="card-text small text-white">120 min | Adventure
+              <p></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Second Row -->
+      <div class="row justify-content-center g-4 mt-2">
+        <!-- Movie 6-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming6.jpeg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">Doctor Strange</h6>
+              <p class="card-text small text-white">120 min | Adventure
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 7-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming7.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">Captain Marvel</h6>
+              <p class="card-text small text-white">120 min | Adventure
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 8-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming8.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">black Widow</h6>
+              <p class="card-text small text-white">90 min | Action
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 9-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming9.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-2">
+              <h6 class="card-title mb-1">ant man</h6>
+              <p class="card-text small text-white">110 min | Adventure
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 10-->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card  text-danger border-0 shadow-none h-100 movie-card">
+            <img src="img/coming10.jpg" class="img card-img-top img-fluid movie-poster" alt="Movie 1">
+            <div class="card-body text-start p-1">
+              <h6 class="card-title text-capitalize mb-1">Guardiance of the Galaxy</h6>
+              <p class="card-text small text-white">120 min | Adventure
+              <p></p>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+  </section>
+  <!-- Coming Soon -->
+
+  <!-- Newsletter -->
+  <section id="news" class="bg-dark text-white py-5 text-center">
+    <div class="container">
+      <h2 class="mb-3 text-capitalize">Subscribe to get our Newsletter</h2>
+      <p class="mb-4 text-white-50">Get the latest movies and updates delivered to your inbox.</p>
+      <form class="row justify-content-center g-2">
+        <div class="col-md-4 col-sm-6">
+          <input type="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-danger text-white">Subscribe</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+
+  <!-- footer -->
+  <section class="footer px-5">
+    <div class="d-flex justify-content-between align-items-center g-5">
+      <div class="logo text-start ps-5">
+        <a class="text-white fs-5 fw-bold me-5 cursor-none" style="cursor: default;" href="#">
+          <i class="fa-solid fa-film text-danger"></i> Movies
+        </a>
+      </div>
+      <div class="d-flex justify-content-center gap-4 mb-3 pe-5 text-end">
+        <a href="#" class="text-secondary fs-5">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a href="#" class="text-secondary fs-5">
+          <i class="fa-brands fa-twitter"></i>
+        </a>
+        <a href="#" class="text-secondary fs-5">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" class="text-secondary fs-5">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+  <!-- footer -->
+
+  <!-- copyrights -->
+  <div class="text-center text-white">
+    <p>&#169; <a class="text-danger text-decoration-none cursor-pointer" href="#">Web Masters</a> All Right Reserved.
+    </p>
+  </div>
+  <!-- copyrights -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+  <script>
+    window.addEventListener("scroll", function () {
+      let navbar = document.querySelector(".navbar");
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+   
+
+  </script>
+</body>
+
+</html>
